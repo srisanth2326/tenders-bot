@@ -79,6 +79,14 @@ def fetch_tender_rows():
     """
     rows = []
 
+    import requests
+    try:
+        resp = requests.get(TENDER_URL, timeout=15)
+        print("Status code:", resp.status_code)
+        print("First 500 chars of response:", resp.text[:500])
+    except Exception as e:
+        print("requests.get failed:", e)
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not DEBUG_MODE)
         import urllib.request
