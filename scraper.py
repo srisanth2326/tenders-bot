@@ -81,8 +81,15 @@ def fetch_tender_rows():
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not DEBUG_MODE)
+        import urllib.request
+        print("Runner IP:", urllib.request.urlopen("https://api.ipify.org").read().decode())
+        
         page = browser.new_page()
-        page.goto(TENDER_URL, wait_until="networkidle", timeout=60000)
+        try:
+            page.goto(TENDER_URL, wait_until="domcontentloaded", timeout=90000)
+        except Exception as e:
+            page.screenshot(path="failure_screenshot.png")
+            raise e
 
         # Navigate from home page to avoid ASP.NET session security error
         try:
